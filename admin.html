@@ -1047,9 +1047,9 @@
       // Dato clave
       const clave = $("sClave");
       if (hechos.length >= 5) {
-        const mejorDia = ORDEN_DIAS.slice().sort(function (a, b) { return porDia[b] - porDia[a]; })[0];
+        const mejorDia = ORDEN_DIAS.toSorted(function (a, b) { return porDia[b] - porDia[a]; })[0];
         const peorDia = ORDEN_DIAS.filter(function (n) { return n !== 0 || porDia[0] > 0; }).sort(function (a, b) { return porDia[a] - porDia[b]; })[0];
-        const mejorHora = horas.slice().sort(function (a, b) { return b.valor - a.valor; })[0];
+        const mejorHora = horas.toSorted(function (a, b) { return b.valor - a.valor; })[0];
         clave.textContent = "Tu día más fuerte es el " + nombresDias[mejorDia].toLowerCase() + " y la hora pico, las " + mejorHora.et +
           ". El día más tranquilo es el " + nombresDias[peorDia].toLowerCase() + ": buen momento para una promo.";
         clave.hidden = false;
@@ -2428,7 +2428,7 @@
     function emailDeSesion() {
       try {
         const datos = String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-        return JSON.parse(decodeURIComponent(escape(atob(datos)))).email || "";
+        return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(datos), function (c) { return c.charCodeAt(0); }))).email || "";
       } catch (e) { return ""; }
     }
 
